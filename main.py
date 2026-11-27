@@ -7,6 +7,13 @@ Writes exactly one word describing the entrant's boss to
 The word: nanomanager — a boss who manages at the nano scale, one
 level past micromanager. The escalation is the joke: every detail,
 checked, measured, and checked again.
+
+Length is checked in code points, matching the brief's 1–30
+character gate: Python's len() counts Unicode code points, not
+bytes, so the check below measures the word the way the brief does.
+The word itself is fixed — ENTRY stays "nanomanager" because the
+micro → nano escalation is the entry; changing the word would change
+the entry, not fix anything.
 """
 
 import os
@@ -19,8 +26,11 @@ OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 
 def main() -> int:
     text = ENTRY
-    if not (1 <= len(text) <= 30):
-        print(f"entry is {len(text)} characters, must be 1-30", file=sys.stderr)
+    # len() counts Unicode code points, not bytes — the brief's
+    # 1–30 character gate is measured the same way (see G18).
+    code_points = len(text)
+    if not (1 <= code_points <= 30):
+        print(f"entry is {code_points} code points, must be 1-30", file=sys.stderr)
         return 1
     directory = os.path.dirname(OUTPUT_PATH)
     if directory:
